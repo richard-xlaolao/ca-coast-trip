@@ -28,12 +28,19 @@ css='''<style>
 .map-hidden .mapwrap,.map-hidden .map-hint,.map-hidden #label-mode{display:none}
 .map-hidden .map-foot{margin-top:6px}
 .map-hide[aria-pressed=true]{background:var(--ink,#16312c);color:#fff;border-color:transparent}
+.map-full{overflow:hidden}
+.map-full .mapcol{position:fixed!important;inset:0;top:0;z-index:5000;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--paper,#f6f4ec)}
+.map-full .mapcard{height:100%;display:flex;flex-direction:column}
+.map-full .mapwrap{flex:1 1 auto;height:auto!important;min-height:0;border-radius:0}
+.map-full .map-hint{display:none}
+.map-full .map-foot{padding:6px 10px 8px}
+.map-full-btn[aria-pressed=true]{background:var(--ink,#16312c);color:#fff;border-color:transparent}
 @media(min-width:901px){.map-hidden .layout{grid-template-columns:minmax(0,680px)}.map-hidden .mapcol{top:0;padding:12px 0 10px;z-index:1200;background:var(--paper)}}
 </style>'''
 rep('</head>',css+'\n</head>')
 rep("['洛杉矶',[34.0522,-118.2437],'right']","['洛杉矶',[34.0522,-118.2437],'left']")
 D={k:v.replace('\u2011','-') for k,v in D.items()}
-D.update({'隐藏地图':'Hide map','显示地图':'Show map'})
+D.update({'隐藏地图':'Hide map','显示地图':'Show map','全屏地图':'Full-screen map','退出全屏':'Exit full screen'})
 js=open('i18n.js',encoding='utf-8').read().replace('__DICT__',json.dumps(D,ensure_ascii=False))
 idx=s.rfind('</body>')
 s=s[:idx]+'<script>\n'+open('maptoggle.js',encoding='utf-8').read()+'\n</script>\n<script>\n'+js+'\n</script>\n'+s[idx:]

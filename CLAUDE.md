@@ -15,7 +15,7 @@ Chinese is the primary language; there is an EN / 中文 toggle.
 - `dict.json`: Chinese → English map. Keys are trimmed text nodes, or alt/title/aria-label values.
   Text joined with " · " is translated piece by piece, and durations/distances are handled by rules in `i18n.js`.
 - `i18n.js`: the language toggle, and a MutationObserver that also translates map labels.
-- `maptoggle.js`: the 隐藏地图 / Hide map button.
+- `maptoggle.js`: the 隐藏地图 / Hide map and 全屏地图 / Full-screen map buttons.
 - `build.py`: patches `src.html` for artifact limits (no remote base maps, shorter phone map, credits text),
   then inlines the dict and both scripts. Run it from inside `build/`: `cd build && python3 build.py ../out.html`.
 
